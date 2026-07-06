@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dynamic-bohr-1ae32efaeb-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-northeast-1-backstractelb-e90063-coll-ae89191e7a5741e49cc01bdce1ce7aed
+      backendRefs:
+        - name: dynamic-bohr-1ae32efaeb-srv
+          port: 80
